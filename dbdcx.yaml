@@ -1,0 +1,37 @@
+name: eia
+title: "EIA: U.S. Petroleum Terminals"
+description: >
+  The petroleum terminals of the United States with their products and connections, from the U.S. Energy Information
+  Administration.
+version: 0.0.1
+logo:
+  light_theme: logo/light.svg
+  dark_theme: logo/dark.svg
+  monochrome: logo/monochrome.svg
+
+functions:
+  - name: eia_petroleum_terminals
+    kind: table
+    description: "Petroleum terminals."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+examples:
+  - title: "Petroleum terminals"
+    description: The first 10 rows in a bounding box.
+    function: eia_petroleum_terminals
+    statements:
+      - |
+        SELECT *
+        FROM eia_petroleum_terminals('-95.6,29.4,-94.8,30.0')
+        LIMIT 10
