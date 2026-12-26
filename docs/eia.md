@@ -26,12 +26,12 @@ The host has to grant the functions the origin `https://services5.arcgis.com`. I
 `eia_petroleum_terminals(bbox, where => …, max_allowable_offset => …, page_size => …)`: Petroleum terminals.
 
 ```sql
-SELECT * FROM eia_petroleum_terminals('-95.6,29.4,-94.8,30.0') LIMIT 10
+SELECT * FROM eia_petroleum_terminals(ARRAY[-95.6, 29.4, -94.8, 30.0]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -59,9 +59,9 @@ SELECT * FROM eia_petroleum_terminals('-95.6,29.4,-94.8,30.0') LIMIT 10
 | `NAICS_CODE` | varchar |  |
 | `NAICS_DESC` | varchar |  |
 | `SOURCE` | varchar |  |
-| `SOURCEDATE` | bigint |  |
+| `SOURCEDATE` | timestamp with time zone |  |
 | `VAL_METHOD` | varchar |  |
-| `VAL_DATE` | bigint |  |
+| `VAL_DATE` | timestamp with time zone |  |
 | `WEBSITE` | varchar |  |
 | `EXSTARS_I` | varchar |  |
 | `OWNER` | varchar |  |

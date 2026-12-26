@@ -15,7 +15,7 @@ functions:
     description: "Petroleum terminals."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -33,5 +33,5 @@ examples:
     statements:
       - |
         SELECT *
-        FROM eia_petroleum_terminals('-95.6,29.4,-94.8,30.0')
+        FROM eia_petroleum_terminals(ARRAY[-95.6, 29.4, -94.8, 30.0])
         LIMIT 10

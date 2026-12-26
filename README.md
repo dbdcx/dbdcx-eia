@@ -12,7 +12,7 @@ A [dbdcx](https://github.com/dbdcx/dbdc-extension-sdk) extension. The petroleum 
 their products and connections, from the U.S. Energy Information Administration. [More](docs/eia.md).
 
 ```sql
-SELECT * FROM eia_petroleum_terminals('-95.6,29.4,-94.8,30.0') LIMIT 10
+SELECT * FROM eia_petroleum_terminals(ARRAY[-95.6, 29.4, -94.8, 30.0]) LIMIT 10
 ```
 
 ```sh
