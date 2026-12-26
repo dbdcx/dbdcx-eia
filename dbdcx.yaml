@@ -3,7 +3,7 @@ title: "EIA: U.S. Petroleum Terminals"
 description: >
   The petroleum terminals of the United States with their products and connections, from the U.S. Energy Information
   Administration.
-version: 0.0.3
+version: 0.0.4
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
